@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Calidad del Aire - Aula Universitaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Calidad del Aire en Aula Universitaria</h1>
+      <p>Simulación de monitoreo ambiental y control automático de ventilación</p>
+    </div>
+    <div class="status-pill" id="systemStatus">Sistema activo</div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card">
+        <span>CO₂</span>
+        <strong id="co2Value">650 ppm</strong>
+        <small id="co2Status">Bueno</small>
+      </article>
+      <article class="card">
+        <span>Temperatura</span>
+        <strong id="tempValue">23.0 °C</strong>
+        <small>Ambiente</small>
+      </article>
+      <article class="card">
+        <span>Humedad</span>
+        <strong id="humValue">50 %</strong>
+        <small>Humedad relativa</small>
+      </article>
+      <article class="card">
+        <span>PM2.5</span>
+        <strong id="pmValue">8 µg/m³</strong>
+        <small id="pmStatus">Bajo</small>
+      </article>
+    </section>
+
+    <section class="panel grid-2">
+      <div>
+        <h2>Configuración del aula</h2>
+
+        <label>
+          Número de estudiantes
+          <input id="occupancy" type="range" min="0" max="50" value="20" />
+          <span id="occupancyValue">20</span>
+        </label>
+
+        <label>
+          Umbral de CO₂ para ventilación
+          <input id="threshold" type="range" min="700" max="1500" step="50" value="1000" />
+          <span id="thresholdValue">1000 ppm</span>
+        </label>
+
+        <label>
+          Contaminación exterior simulada
+          <input id="outdoorPollution" type="range" min="0" max="100" value="20" />
+          <span id="outdoorPollutionValue">20 %</span>
+        </label>
+      </div>
+
+      <div>
+        <h2>Control de ventilación</h2>
+
+        <div class="switch-row">
+          <button id="autoButton" class="active">Automático</button>
+          <button id="manualButton">Manual</button>
+        </div>
+
+        <div class="fan-box">
+          <div id="fanIcon" class="fan">✦</div>
+          <div>
+            <strong id="fanState">Ventilación apagada</strong>
+            <p id="fanReason">CO₂ dentro del rango configurado.</p>
+          </div>
+        </div>
+
+        <label>
+          Potencia del ventilador
+          <input id="fanPower" type="range" min="0" max="100" value="0" disabled />
+          <span id="fanPowerValue">0 %</span>
+        </label>
+
+        <div class="actions">
+          <button id="resetButton">Reiniciar simulación</button>
+          <button id="exportButton">Exportar CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="chart-title">
+        <div>
+          <h2>Evolución del CO₂</h2>
+          <p>Comparación entre concentración medida y umbral de activación.</p>
+        </div>
+        <span id="simulationTime">00:00</span>
+      </div>
+      <canvas id="co2Chart" width="1200" height="380"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Registro de eventos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiempo</th>
+              <th>CO₂</th>
+              <th>Temp.</th>
+              <th>Humedad</th>
+              <th>PM2.5</th>
+              <th>Ventilación</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Simulación académica basada en la idea de monitoreo de calidad del aire y control automático de ventilación.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
